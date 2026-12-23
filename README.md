@@ -20,8 +20,8 @@ Everything stays in Home Assistant. It is a memo: it does not replace your vet, 
 
 | Card | Type | What it shows |
 |---|---|---|
-| [Pet Health](#screenshots) | `custom:pet-health-card` | Each pet with its vaccines, weight, parasites and outings at a glance, then what comes next for all of them. A tap opens the record of a pet. |
-| [Pet Health mini](#mini-card) | `custom:pet-health-mini-card` | Each pet with what it needs next under the banner, with a zoom to the full card. |
+| [Pet Health](#pet-health) | `custom:pet-health-card` | Each pet with its vaccines, weight, parasites and outings at a glance, then what comes next for all of them. A tap opens the record of a pet. |
+| [Pet Health mini](#pet-health-mini) | `custom:pet-health-mini-card` | Each pet with what it needs next under the banner, with a zoom to the full card. |
 
 | Card | Mini card |
 |---|---|
@@ -30,12 +30,22 @@ Everything stays in Home Assistant. It is a memo: it does not replace your vet, 
 ## Features
 
 - **Vaccines, parasite treatments, visits**: the last one, the next one, and a reminder before it is due
-- **« Done »** in one tap: written today, with the same interval as last time
-- **Weight curve** over a year, with the ideal range of your pet, and a reminder to weigh it if you want one
-- **Write from the card**: a weight, a visit, a vaccine, a treatment; a line written by mistake is removed there too
 - **Your sensors**, optional: minutes outside from a tracker, visits to the litter box, next dose from a medication reminder
 - Dogs, cats, rabbits, birds, horses and others; one entry per pet
 - Set up from the interface, 22 languages, no account and no service
+
+### Pet Health
+
+- Every pet at a glance, then what comes next for all of them
+- **« Done »** in one tap: written today, with the same interval as last time
+- A tap opens the record of a pet, with its **weight curve** over a year, its ideal range, and a reminder to weigh it if you want one
+- **Write from the card**: a weight, a visit, a vaccine, a treatment; a line written by mistake is removed there too
+- Illustrated header, by day or by night with a dark theme; `prefers-reduced-motion` honoured
+
+### Pet Health mini
+
+- Each pet with what it needs next, under the same banner
+- A button opens the full card
 
 ## Prerequisites
 
@@ -205,6 +215,7 @@ With `prefers-reduced-motion`, everything stays still.
 - **What is due** comes from what you wrote: the next date of the last vaccine of each name, of the last treatment and of the last visit. Without a next date, the interval of last time is used, otherwise a year for a vaccine and 30 days for a parasite treatment: check it with what your vet wrote
 - **Orange** within two weeks (one for a parasite treatment) or when the weight is out of the ideal range, **red** once the date is past
 - The records are kept in `.storage`, included in the backups of Home Assistant, and deleted with the pet's entry
+- The pets of the screenshots are fictional.
 
 To debug:
 
@@ -261,10 +272,6 @@ The integration and the card follow the language of Home Assistant. Currently su
 | Ελληνικά | `el` |
 
 Contributions for additional languages are welcome!
-
-## Credits
-
-The pets of the screenshots are fictional.
 
 ## License
 
