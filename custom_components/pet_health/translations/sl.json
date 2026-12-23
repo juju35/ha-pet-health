@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hišni ljubljenček",
+        "description": "En vnos na žival. Vse razen imena lahko ostane prazno in se spremeni pozneje.",
+        "data": {
+          "name": "Ime",
+          "species": "Vrsta",
+          "breed": "Pasma",
+          "birth": "Datum rojstva",
+          "sex": "Spol",
+          "ideal_min": "Idealna teža, od (kg)",
+          "ideal_max": "Idealna teža, do (kg)",
+          "weigh_days": "Tehtaj vsakih (dni)",
+          "activity": "Dejavnost dneva",
+          "activity_goal": "Cilj dejavnosti",
+          "litter": "Obiski stranišča",
+          "treatment": "Opomnik za zaščito"
+        },
+        "data_description": {
+          "weigh_days": "Prazno: brez opomnika za tehtanje.",
+          "activity": "Senzor, ki šteje minute dneva, iz sledilnika ali ovratnice.",
+          "treatment": "Senzor z datumom naslednje zaščite pred zajedavci, na primer iz opomnika za zdravila."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealna teža gre od manjše k večji."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hišni ljubljenček",
+        "description": "En vnos na žival. Vse razen imena lahko ostane prazno in se spremeni pozneje.",
+        "data": {
+          "name": "Ime",
+          "species": "Vrsta",
+          "breed": "Pasma",
+          "birth": "Datum rojstva",
+          "sex": "Spol",
+          "ideal_min": "Idealna teža, od (kg)",
+          "ideal_max": "Idealna teža, do (kg)",
+          "weigh_days": "Tehtaj vsakih (dni)",
+          "activity": "Dejavnost dneva",
+          "activity_goal": "Cilj dejavnosti",
+          "litter": "Obiski stranišča",
+          "treatment": "Opomnik za zaščito"
+        },
+        "data_description": {
+          "weigh_days": "Prazno: brez opomnika za tehtanje.",
+          "activity": "Senzor, ki šteje minute dneva, iz sledilnika ali ovratnice.",
+          "treatment": "Senzor z datumom naslednje zaščite pred zajedavci, na primer iz opomnika za zdravila."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealna teža gre od manjše k večji."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Zamujena oskrba"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Teža"
+      },
+      "next_due": {
+        "name": "Naslednja oskrba"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Pes",
+        "cat": "Mačka",
+        "rabbit": "Zajec",
+        "bird": "Ptica",
+        "horse": "Konj",
+        "other": "Drugo"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Samec",
+        "female": "Samica"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Teža",
+        "visit": "Obisk veterinarja",
+        "vaccine": "Cepljenje",
+        "parasites": "Zaščita pred zajedavci"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Zapiši v zdravstveni karton",
+      "description": "Doda težo, obisk, cepljenje ali zaščito pred zajedavci v karton živali.",
+      "fields": {
+        "pet": {
+          "name": "Žival",
+          "description": "Žival, po njeni napravi."
+        },
+        "kind": {
+          "name": "Vrsta",
+          "description": "Kaj se zapiše."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Prazno: danes."
+        },
+        "weight": {
+          "name": "Teža",
+          "description": "V kilogramih, za težo."
+        },
+        "name": {
+          "name": "Ime",
+          "description": "Cepivo, pripravek ali razlog obiska."
+        },
+        "note": {
+          "name": "Opomba",
+          "description": "Vse, kar je vredno shraniti."
+        },
+        "next": {
+          "name": "Naslednjič",
+          "description": "Kdaj ponoviti. Prazno: enak razmik kot prej, sicer eno leto za cepljenje in 30 dni za zaščito."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Žival",
+          "description": "Žival, po njeni napravi."
+        },
+        "id": {
+          "name": "Vrstica",
+          "description": "Oznaka vrstice, kot v atributih senzorja teže."
+        }
+      },
+      "name": "Odstrani iz zdravstvenega kartona",
+      "description": "Odstrani pomotoma zapisano vrstico."
+    }
+  }
+}

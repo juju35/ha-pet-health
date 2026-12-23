@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Animal",
+        "description": "O intrare pe animal. Totul în afară de nume poate rămâne gol și se poate schimba mai târziu.",
+        "data": {
+          "name": "Nume",
+          "species": "Specie",
+          "breed": "Rasă",
+          "birth": "Data nașterii",
+          "sex": "Sex",
+          "ideal_min": "Greutate ideală, de la (kg)",
+          "ideal_max": "Greutate ideală, până la (kg)",
+          "weigh_days": "Cântărire la fiecare (zile)",
+          "activity": "Activitatea zilei",
+          "activity_goal": "Obiectiv de activitate",
+          "litter": "Vizite la litieră",
+          "treatment": "Memento pentru tratament"
+        },
+        "data_description": {
+          "weigh_days": "Gol: fără memento de cântărire.",
+          "activity": "Un senzor care numără minutele zilei, de la un localizator sau o zgardă.",
+          "treatment": "Un senzor cu data următorului antiparazitar, de exemplu dintr-un memento de medicamente."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Greutatea ideală merge de la cea mai mică la cea mai mare."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Animal",
+        "description": "O intrare pe animal. Totul în afară de nume poate rămâne gol și se poate schimba mai târziu.",
+        "data": {
+          "name": "Nume",
+          "species": "Specie",
+          "breed": "Rasă",
+          "birth": "Data nașterii",
+          "sex": "Sex",
+          "ideal_min": "Greutate ideală, de la (kg)",
+          "ideal_max": "Greutate ideală, până la (kg)",
+          "weigh_days": "Cântărire la fiecare (zile)",
+          "activity": "Activitatea zilei",
+          "activity_goal": "Obiectiv de activitate",
+          "litter": "Vizite la litieră",
+          "treatment": "Memento pentru tratament"
+        },
+        "data_description": {
+          "weigh_days": "Gol: fără memento de cântărire.",
+          "activity": "Un senzor care numără minutele zilei, de la un localizator sau o zgardă.",
+          "treatment": "Un senzor cu data următorului antiparazitar, de exemplu dintr-un memento de medicamente."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Greutatea ideală merge de la cea mai mică la cea mai mare."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Îngrijire întârziată"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Greutate"
+      },
+      "next_due": {
+        "name": "Următoarea îngrijire"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Câine",
+        "cat": "Pisică",
+        "rabbit": "Iepure",
+        "bird": "Pasăre",
+        "horse": "Cal",
+        "other": "Altul"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Mascul",
+        "female": "Femelă"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Greutate",
+        "visit": "Vizită la veterinar",
+        "vaccine": "Vaccin",
+        "parasites": "Antiparazitar"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Scrie în carnetul de sănătate",
+      "description": "Adaugă o greutate, o vizită, un vaccin sau un antiparazitar în carnetul unui animal.",
+      "fields": {
+        "pet": {
+          "name": "Animal",
+          "description": "Animalul, prin dispozitivul său."
+        },
+        "kind": {
+          "name": "Tip",
+          "description": "Ce se scrie."
+        },
+        "date": {
+          "name": "Dată",
+          "description": "Astăzi dacă e gol."
+        },
+        "weight": {
+          "name": "Greutate",
+          "description": "În kilograme, pentru o greutate."
+        },
+        "name": {
+          "name": "Nume",
+          "description": "Vaccinul, produsul sau motivul vizitei."
+        },
+        "note": {
+          "name": "Notă",
+          "description": "Tot ce merită păstrat."
+        },
+        "next": {
+          "name": "Data următoare",
+          "description": "Când se repetă. Gol: același interval ca înainte, altfel un an pentru un vaccin și 30 de zile pentru un tratament."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Animal",
+          "description": "Animalul, prin dispozitivul său."
+        },
+        "id": {
+          "name": "Rând",
+          "description": "Identificatorul rândului, ca în atributele senzorului de greutate."
+        }
+      },
+      "name": "Șterge din carnetul de sănătate",
+      "description": "Șterge un rând scris din greșeală."
+    }
+  }
+}

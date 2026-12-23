@@ -1,0 +1,15 @@
+{
+  "domain": "pet_health",
+  "name": "Pet Health",
+  "after_dependencies": ["frontend", "lovelace"],
+  "categories": ["pets"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/juju35/ha-pet-health",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/juju35/ha-pet-health/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

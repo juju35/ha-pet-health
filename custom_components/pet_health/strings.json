@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pet",
+        "description": "One entry per pet. Everything but the name can be left empty and changed later.",
+        "data": {
+          "name": "Name",
+          "species": "Species",
+          "breed": "Breed",
+          "birth": "Date of birth",
+          "sex": "Sex",
+          "ideal_min": "Ideal weight, from (kg)",
+          "ideal_max": "Ideal weight, to (kg)",
+          "weigh_days": "Weigh every (days)",
+          "activity": "Activity of the day",
+          "activity_goal": "Activity goal",
+          "litter": "Visits to the litter box",
+          "treatment": "Treatment reminder"
+        },
+        "data_description": {
+          "weigh_days": "Empty: no reminder to weigh.",
+          "activity": "A sensor that counts the minutes of the day, from a tracker or a collar.",
+          "treatment": "A sensor with the date of the next parasite treatment, for example from a medication reminder."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "The ideal weight goes from the lower to the higher one."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pet",
+        "description": "One entry per pet. Everything but the name can be left empty and changed later.",
+        "data": {
+          "name": "Name",
+          "species": "Species",
+          "breed": "Breed",
+          "birth": "Date of birth",
+          "sex": "Sex",
+          "ideal_min": "Ideal weight, from (kg)",
+          "ideal_max": "Ideal weight, to (kg)",
+          "weigh_days": "Weigh every (days)",
+          "activity": "Activity of the day",
+          "activity_goal": "Activity goal",
+          "litter": "Visits to the litter box",
+          "treatment": "Treatment reminder"
+        },
+        "data_description": {
+          "weigh_days": "Empty: no reminder to weigh.",
+          "activity": "A sensor that counts the minutes of the day, from a tracker or a collar.",
+          "treatment": "A sensor with the date of the next parasite treatment, for example from a medication reminder."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "The ideal weight goes from the lower to the higher one."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Care overdue"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Weight"
+      },
+      "next_due": {
+        "name": "Next care"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Dog",
+        "cat": "Cat",
+        "rabbit": "Rabbit",
+        "bird": "Bird",
+        "horse": "Horse",
+        "other": "Other"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Male",
+        "female": "Female"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Weight",
+        "visit": "Visit to the vet",
+        "vaccine": "Vaccine",
+        "parasites": "Parasite treatment"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Write in the health record",
+      "description": "Adds a weight, a visit, a vaccine or a parasite treatment to the record of a pet.",
+      "fields": {
+        "pet": {
+          "name": "Pet",
+          "description": "The pet, by its device."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "What is written."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Today when empty."
+        },
+        "weight": {
+          "name": "Weight",
+          "description": "In kilograms, for a weight."
+        },
+        "name": {
+          "name": "Name",
+          "description": "The vaccine, the product, or the reason of the visit."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Anything worth keeping."
+        },
+        "next": {
+          "name": "Next time",
+          "description": "When to do it again. Empty: the same interval as before, otherwise a year for a vaccine and 30 days for a treatment."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Pet",
+          "description": "The pet, by its device."
+        },
+        "id": {
+          "name": "Line",
+          "description": "The id of the line, as in the attributes of the weight sensor."
+        }
+      },
+      "name": "Remove from the health record",
+      "description": "Removes a line written by mistake."
+    }
+  }
+}

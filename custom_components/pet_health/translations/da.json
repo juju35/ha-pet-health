@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kæledyr",
+        "description": "Én post pr. dyr. Alt undtagen navnet kan være tomt og ændres senere.",
+        "data": {
+          "name": "Navn",
+          "species": "Art",
+          "breed": "Race",
+          "birth": "Fødselsdato",
+          "sex": "Køn",
+          "ideal_min": "Idealvægt, fra (kg)",
+          "ideal_max": "Idealvægt, til (kg)",
+          "weigh_days": "Vej hver (dage)",
+          "activity": "Dagens aktivitet",
+          "activity_goal": "Aktivitetsmål",
+          "litter": "Besøg på kattebakken",
+          "treatment": "Påmindelse om behandling"
+        },
+        "data_description": {
+          "weigh_days": "Tom: ingen påmindelse om vejning.",
+          "activity": "En sensor, der tæller dagens minutter, fra en tracker eller et halsbånd.",
+          "treatment": "En sensor med datoen for næste parasitbehandling, for eksempel fra en medicinpåmindelse."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealvægten går fra den lave til den høje."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kæledyr",
+        "description": "Én post pr. dyr. Alt undtagen navnet kan være tomt og ændres senere.",
+        "data": {
+          "name": "Navn",
+          "species": "Art",
+          "breed": "Race",
+          "birth": "Fødselsdato",
+          "sex": "Køn",
+          "ideal_min": "Idealvægt, fra (kg)",
+          "ideal_max": "Idealvægt, til (kg)",
+          "weigh_days": "Vej hver (dage)",
+          "activity": "Dagens aktivitet",
+          "activity_goal": "Aktivitetsmål",
+          "litter": "Besøg på kattebakken",
+          "treatment": "Påmindelse om behandling"
+        },
+        "data_description": {
+          "weigh_days": "Tom: ingen påmindelse om vejning.",
+          "activity": "En sensor, der tæller dagens minutter, fra en tracker eller et halsbånd.",
+          "treatment": "En sensor med datoen for næste parasitbehandling, for eksempel fra en medicinpåmindelse."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealvægten går fra den lave til den høje."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Pleje forsinket"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Vægt"
+      },
+      "next_due": {
+        "name": "Næste pleje"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Hund",
+        "cat": "Kat",
+        "rabbit": "Kanin",
+        "bird": "Fugl",
+        "horse": "Hest",
+        "other": "Andet"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Han",
+        "female": "Hun"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Vægt",
+        "visit": "Besøg hos dyrlægen",
+        "vaccine": "Vaccine",
+        "parasites": "Parasitbehandling"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Skriv i sundhedsbogen",
+      "description": "Tilføjer en vægt, et besøg, en vaccine eller en parasitbehandling til et dyrs bog.",
+      "fields": {
+        "pet": {
+          "name": "Kæledyr",
+          "description": "Dyret, via dets enhed."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Hvad der skrives."
+        },
+        "date": {
+          "name": "Dato",
+          "description": "Tom: i dag."
+        },
+        "weight": {
+          "name": "Vægt",
+          "description": "I kilogram, for en vægt."
+        },
+        "name": {
+          "name": "Navn",
+          "description": "Vaccinen, midlet eller grunden til besøget."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Alt, der er værd at gemme."
+        },
+        "next": {
+          "name": "Næste gang",
+          "description": "Hvornår igen. Tom: samme interval som før, ellers et år for en vaccine og 30 dage for en behandling."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Kæledyr",
+          "description": "Dyret, via dets enhed."
+        },
+        "id": {
+          "name": "Linje",
+          "description": "Linjens id, som i vægtsensorens attributter."
+        }
+      },
+      "name": "Fjern fra sundhedsbogen",
+      "description": "Fjerner en linje skrevet ved en fejl."
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Animale",
+        "description": "Una voce per animale. Tutto tranne il nome può restare vuoto e cambiare dopo.",
+        "data": {
+          "name": "Nome",
+          "species": "Specie",
+          "breed": "Razza",
+          "birth": "Data di nascita",
+          "sex": "Sesso",
+          "ideal_min": "Peso ideale, da (kg)",
+          "ideal_max": "Peso ideale, a (kg)",
+          "weigh_days": "Pesare ogni (giorni)",
+          "activity": "Attività del giorno",
+          "activity_goal": "Obiettivo di attività",
+          "litter": "Visite alla lettiera",
+          "treatment": "Promemoria del trattamento"
+        },
+        "data_description": {
+          "weigh_days": "Vuoto: nessun promemoria per la pesata.",
+          "activity": "Un sensore che conta i minuti del giorno, da un localizzatore o un collare.",
+          "treatment": "Un sensore con la data del prossimo antiparassitario, ad esempio da un promemoria dei farmaci."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Il peso ideale va dal minore al maggiore."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Animale",
+        "description": "Una voce per animale. Tutto tranne il nome può restare vuoto e cambiare dopo.",
+        "data": {
+          "name": "Nome",
+          "species": "Specie",
+          "breed": "Razza",
+          "birth": "Data di nascita",
+          "sex": "Sesso",
+          "ideal_min": "Peso ideale, da (kg)",
+          "ideal_max": "Peso ideale, a (kg)",
+          "weigh_days": "Pesare ogni (giorni)",
+          "activity": "Attività del giorno",
+          "activity_goal": "Obiettivo di attività",
+          "litter": "Visite alla lettiera",
+          "treatment": "Promemoria del trattamento"
+        },
+        "data_description": {
+          "weigh_days": "Vuoto: nessun promemoria per la pesata.",
+          "activity": "Un sensore che conta i minuti del giorno, da un localizzatore o un collare.",
+          "treatment": "Un sensore con la data del prossimo antiparassitario, ad esempio da un promemoria dei farmaci."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Il peso ideale va dal minore al maggiore."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Cura in ritardo"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Peso"
+      },
+      "next_due": {
+        "name": "Prossima cura"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Cane",
+        "cat": "Gatto",
+        "rabbit": "Coniglio",
+        "bird": "Uccello",
+        "horse": "Cavallo",
+        "other": "Altro"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Maschio",
+        "female": "Femmina"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Peso",
+        "visit": "Visita dal veterinario",
+        "vaccine": "Vaccino",
+        "parasites": "Antiparassitario"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Scrivere nel libretto sanitario",
+      "description": "Aggiunge un peso, una visita, un vaccino o un antiparassitario al libretto di un animale.",
+      "fields": {
+        "pet": {
+          "name": "Animale",
+          "description": "L'animale, dal suo dispositivo."
+        },
+        "kind": {
+          "name": "Tipo",
+          "description": "Che cosa si scrive."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Oggi se vuota."
+        },
+        "weight": {
+          "name": "Peso",
+          "description": "In chilogrammi, per un peso."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Il vaccino, il prodotto o il motivo della visita."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Tutto ciò che vale la pena conservare."
+        },
+        "next": {
+          "name": "Prossima volta",
+          "description": "Quando rifarlo. Vuoto: lo stesso intervallo di prima, altrimenti un anno per un vaccino e 30 giorni per un trattamento."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Animale",
+          "description": "L'animale, dal suo dispositivo."
+        },
+        "id": {
+          "name": "Riga",
+          "description": "L'identificativo della riga, come negli attributi del sensore di peso."
+        }
+      },
+      "name": "Togliere dal libretto sanitario",
+      "description": "Toglie una riga scritta per errore."
+    }
+  }
+}

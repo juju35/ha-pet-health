@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "default": "mdi:calendar-check",
+        "state": {
+          "on": "mdi:calendar-alert"
+        }
+      }
+    },
+    "sensor": {
+      "weight": {
+        "default": "mdi:scale-bathroom"
+      },
+      "next_due": {
+        "default": "mdi:calendar-heart"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "service": "mdi:notebook-plus"
+    },
+    "remove": {
+      "service": "mdi:delete"
+    }
+  }
+}

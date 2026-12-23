@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Haustier",
+        "description": "Ein Eintrag pro Tier. Alles außer dem Namen kann leer bleiben und später geändert werden.",
+        "data": {
+          "name": "Name",
+          "species": "Tierart",
+          "breed": "Rasse",
+          "birth": "Geburtsdatum",
+          "sex": "Geschlecht",
+          "ideal_min": "Idealgewicht, von (kg)",
+          "ideal_max": "Idealgewicht, bis (kg)",
+          "weigh_days": "Wiegen alle (Tage)",
+          "activity": "Aktivität des Tages",
+          "activity_goal": "Aktivitätsziel",
+          "litter": "Besuche der Katzentoilette",
+          "treatment": "Behandlungserinnerung"
+        },
+        "data_description": {
+          "weigh_days": "Leer: keine Erinnerung ans Wiegen.",
+          "activity": "Ein Sensor, der die Minuten des Tages zählt, von einem Tracker oder Halsband.",
+          "treatment": "Ein Sensor mit dem Datum der nächsten Parasitenbehandlung, zum Beispiel aus einer Medikamentenerinnerung."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Das Idealgewicht geht vom kleineren zum größeren Wert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Haustier",
+        "description": "Ein Eintrag pro Tier. Alles außer dem Namen kann leer bleiben und später geändert werden.",
+        "data": {
+          "name": "Name",
+          "species": "Tierart",
+          "breed": "Rasse",
+          "birth": "Geburtsdatum",
+          "sex": "Geschlecht",
+          "ideal_min": "Idealgewicht, von (kg)",
+          "ideal_max": "Idealgewicht, bis (kg)",
+          "weigh_days": "Wiegen alle (Tage)",
+          "activity": "Aktivität des Tages",
+          "activity_goal": "Aktivitätsziel",
+          "litter": "Besuche der Katzentoilette",
+          "treatment": "Behandlungserinnerung"
+        },
+        "data_description": {
+          "weigh_days": "Leer: keine Erinnerung ans Wiegen.",
+          "activity": "Ein Sensor, der die Minuten des Tages zählt, von einem Tracker oder Halsband.",
+          "treatment": "Ein Sensor mit dem Datum der nächsten Parasitenbehandlung, zum Beispiel aus einer Medikamentenerinnerung."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Das Idealgewicht geht vom kleineren zum größeren Wert."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Pflege überfällig"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Gewicht"
+      },
+      "next_due": {
+        "name": "Nächste Pflege"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Hund",
+        "cat": "Katze",
+        "rabbit": "Kaninchen",
+        "bird": "Vogel",
+        "horse": "Pferd",
+        "other": "Anderes"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Männlich",
+        "female": "Weiblich"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Gewicht",
+        "visit": "Tierarztbesuch",
+        "vaccine": "Impfung",
+        "parasites": "Parasitenbehandlung"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "In den Gesundheitspass schreiben",
+      "description": "Fügt dem Pass eines Tieres ein Gewicht, einen Besuch, eine Impfung oder eine Parasitenbehandlung hinzu.",
+      "fields": {
+        "pet": {
+          "name": "Haustier",
+          "description": "Das Tier, über sein Gerät."
+        },
+        "kind": {
+          "name": "Art",
+          "description": "Was eingetragen wird."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leer: heute."
+        },
+        "weight": {
+          "name": "Gewicht",
+          "description": "In Kilogramm, für ein Gewicht."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Die Impfung, das Mittel oder der Grund des Besuchs."
+        },
+        "note": {
+          "name": "Notiz",
+          "description": "Alles, was man behalten möchte."
+        },
+        "next": {
+          "name": "Nächstes Mal",
+          "description": "Wann es wieder fällig ist. Leer: gleicher Abstand wie zuvor, sonst ein Jahr für eine Impfung und 30 Tage für eine Behandlung."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Haustier",
+          "description": "Das Tier, über sein Gerät."
+        },
+        "id": {
+          "name": "Zeile",
+          "description": "Die Kennung der Zeile, wie in den Attributen des Gewichtssensors."
+        }
+      },
+      "name": "Aus dem Gesundheitspass entfernen",
+      "description": "Entfernt eine irrtümliche Zeile."
+    }
+  }
+}

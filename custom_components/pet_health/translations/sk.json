@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Domáce zviera",
+        "description": "Jeden záznam na zviera. Všetko okrem mena môže zostať prázdne a zmeniť sa neskôr.",
+        "data": {
+          "name": "Meno",
+          "species": "Druh",
+          "breed": "Plemeno",
+          "birth": "Dátum narodenia",
+          "sex": "Pohlavie",
+          "ideal_min": "Ideálna hmotnosť, od (kg)",
+          "ideal_max": "Ideálna hmotnosť, do (kg)",
+          "weigh_days": "Vážiť každých (dní)",
+          "activity": "Aktivita dňa",
+          "activity_goal": "Cieľ aktivity",
+          "litter": "Návštevy toalety",
+          "treatment": "Pripomienka ošetrenia"
+        },
+        "data_description": {
+          "weigh_days": "Prázdne: bez pripomienky váženia.",
+          "activity": "Senzor, ktorý počíta minúty dňa, zo sledovača alebo obojku.",
+          "treatment": "Senzor s dátumom ďalšieho ošetrenia proti parazitom, napríklad z pripomienky liekov."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Ideálna hmotnosť ide od nižšej k vyššej."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Domáce zviera",
+        "description": "Jeden záznam na zviera. Všetko okrem mena môže zostať prázdne a zmeniť sa neskôr.",
+        "data": {
+          "name": "Meno",
+          "species": "Druh",
+          "breed": "Plemeno",
+          "birth": "Dátum narodenia",
+          "sex": "Pohlavie",
+          "ideal_min": "Ideálna hmotnosť, od (kg)",
+          "ideal_max": "Ideálna hmotnosť, do (kg)",
+          "weigh_days": "Vážiť každých (dní)",
+          "activity": "Aktivita dňa",
+          "activity_goal": "Cieľ aktivity",
+          "litter": "Návštevy toalety",
+          "treatment": "Pripomienka ošetrenia"
+        },
+        "data_description": {
+          "weigh_days": "Prázdne: bez pripomienky váženia.",
+          "activity": "Senzor, ktorý počíta minúty dňa, zo sledovača alebo obojku.",
+          "treatment": "Senzor s dátumom ďalšieho ošetrenia proti parazitom, napríklad z pripomienky liekov."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Ideálna hmotnosť ide od nižšej k vyššej."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Zmeškaná starostlivosť"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Hmotnosť"
+      },
+      "next_due": {
+        "name": "Ďalšia starostlivosť"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Pes",
+        "cat": "Mačka",
+        "rabbit": "Králik",
+        "bird": "Vták",
+        "horse": "Kôň",
+        "other": "Iné"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Samec",
+        "female": "Samica"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Hmotnosť",
+        "visit": "Návšteva veterinára",
+        "vaccine": "Očkovanie",
+        "parasites": "Ošetrenie proti parazitom"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Zapísať do zdravotnej karty",
+      "description": "Pridá hmotnosť, návštevu, očkovanie alebo ošetrenie proti parazitom do karty zvieraťa.",
+      "fields": {
+        "pet": {
+          "name": "Zviera",
+          "description": "Zviera, podľa jeho zariadenia."
+        },
+        "kind": {
+          "name": "Typ",
+          "description": "Čo sa zapisuje."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Prázdne: dnes."
+        },
+        "weight": {
+          "name": "Hmotnosť",
+          "description": "V kilogramoch, pre hmotnosť."
+        },
+        "name": {
+          "name": "Názov",
+          "description": "Očkovanie, prípravok alebo dôvod návštevy."
+        },
+        "note": {
+          "name": "Poznámka",
+          "description": "Všetko, čo sa oplatí uchovať."
+        },
+        "next": {
+          "name": "Nabudúce",
+          "description": "Kedy zopakovať. Prázdne: rovnaký odstup ako predtým, inak rok pre očkovanie a 30 dní pre ošetrenie."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Zviera",
+          "description": "Zviera, podľa jeho zariadenia."
+        },
+        "id": {
+          "name": "Riadok",
+          "description": "Identifikátor riadka, ako v atribútoch senzora hmotnosti."
+        }
+      },
+      "name": "Odstrániť zo zdravotnej karty",
+      "description": "Odstráni riadok zapísaný omylom."
+    }
+  }
+}
