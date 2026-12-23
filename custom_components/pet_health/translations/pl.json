@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zwierzę",
+        "description": "Jeden wpis na zwierzę. Wszystko poza imieniem może zostać puste i zmienić się później.",
+        "data": {
+          "name": "Imię",
+          "species": "Gatunek",
+          "breed": "Rasa",
+          "birth": "Data urodzenia",
+          "sex": "Płeć",
+          "ideal_min": "Idealna waga, od (kg)",
+          "ideal_max": "Idealna waga, do (kg)",
+          "weigh_days": "Ważyć co (dni)",
+          "activity": "Aktywność w ciągu dnia",
+          "activity_goal": "Cel aktywności",
+          "litter": "Wizyty w kuwecie",
+          "treatment": "Przypomnienie o zabiegu"
+        },
+        "data_description": {
+          "weigh_days": "Puste: bez przypomnienia o ważeniu.",
+          "activity": "Czujnik liczący minuty dnia, z lokalizatora lub obroży.",
+          "treatment": "Czujnik z datą następnego środka na pasożyty, na przykład z przypomnienia o lekach."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealna waga idzie od mniejszej do większej."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zwierzę",
+        "description": "Jeden wpis na zwierzę. Wszystko poza imieniem może zostać puste i zmienić się później.",
+        "data": {
+          "name": "Imię",
+          "species": "Gatunek",
+          "breed": "Rasa",
+          "birth": "Data urodzenia",
+          "sex": "Płeć",
+          "ideal_min": "Idealna waga, od (kg)",
+          "ideal_max": "Idealna waga, do (kg)",
+          "weigh_days": "Ważyć co (dni)",
+          "activity": "Aktywność w ciągu dnia",
+          "activity_goal": "Cel aktywności",
+          "litter": "Wizyty w kuwecie",
+          "treatment": "Przypomnienie o zabiegu"
+        },
+        "data_description": {
+          "weigh_days": "Puste: bez przypomnienia o ważeniu.",
+          "activity": "Czujnik liczący minuty dnia, z lokalizatora lub obroży.",
+          "treatment": "Czujnik z datą następnego środka na pasożyty, na przykład z przypomnienia o lekach."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealna waga idzie od mniejszej do większej."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Opieka spóźniona"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Waga"
+      },
+      "next_due": {
+        "name": "Następna opieka"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Pies",
+        "cat": "Kot",
+        "rabbit": "Królik",
+        "bird": "Ptak",
+        "horse": "Koń",
+        "other": "Inne"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Samiec",
+        "female": "Samica"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Waga",
+        "visit": "Wizyta u weterynarza",
+        "vaccine": "Szczepienie",
+        "parasites": "Środek na pasożyty"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Zapisz w książeczce zdrowia",
+      "description": "Dodaje wagę, wizytę, szczepienie lub środek na pasożyty do książeczki zwierzęcia.",
+      "fields": {
+        "pet": {
+          "name": "Zwierzę",
+          "description": "Zwierzę, przez jego urządzenie."
+        },
+        "kind": {
+          "name": "Rodzaj",
+          "description": "Co się zapisuje."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Puste: dzisiaj."
+        },
+        "weight": {
+          "name": "Waga",
+          "description": "W kilogramach, dla wagi."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Szczepionka, środek albo powód wizyty."
+        },
+        "note": {
+          "name": "Notatka",
+          "description": "Wszystko, co warto zachować."
+        },
+        "next": {
+          "name": "Następny raz",
+          "description": "Kiedy powtórzyć. Puste: ten sam odstęp co wcześniej, a jeśli go brak, rok dla szczepienia i 30 dni dla zabiegu."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Zwierzę",
+          "description": "Zwierzę, przez jego urządzenie."
+        },
+        "id": {
+          "name": "Wiersz",
+          "description": "Identyfikator wiersza, jak w atrybutach czujnika wagi."
+        }
+      },
+      "name": "Usuń z książeczki zdrowia",
+      "description": "Usuwa wiersz zapisany przez pomyłkę."
+    }
+  }
+}

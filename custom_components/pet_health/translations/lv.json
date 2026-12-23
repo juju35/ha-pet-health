@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mājdzīvnieks",
+        "description": "Viens ieraksts katram dzīvniekam. Viss, izņemot vārdu, var palikt tukšs un mainīties vēlāk.",
+        "data": {
+          "name": "Vārds",
+          "species": "Suga",
+          "breed": "Šķirne",
+          "birth": "Dzimšanas datums",
+          "sex": "Dzimums",
+          "ideal_min": "Ideālais svars, no (kg)",
+          "ideal_max": "Ideālais svars, līdz (kg)",
+          "weigh_days": "Svērt ik pēc (dienām)",
+          "activity": "Dienas aktivitāte",
+          "activity_goal": "Aktivitātes mērķis",
+          "litter": "Kaķu tualetes apmeklējumi",
+          "treatment": "Apstrādes atgādinājums"
+        },
+        "data_description": {
+          "weigh_days": "Tukšs: bez svēršanas atgādinājuma.",
+          "activity": "Sensors, kas skaita dienas minūtes, no izsekotāja vai kaklasiksnas.",
+          "treatment": "Sensors ar nākamās pretparazītu apstrādes datumu, piemēram, no zāļu atgādinājuma."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Ideālais svars iet no mazākā uz lielāko."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mājdzīvnieks",
+        "description": "Viens ieraksts katram dzīvniekam. Viss, izņemot vārdu, var palikt tukšs un mainīties vēlāk.",
+        "data": {
+          "name": "Vārds",
+          "species": "Suga",
+          "breed": "Šķirne",
+          "birth": "Dzimšanas datums",
+          "sex": "Dzimums",
+          "ideal_min": "Ideālais svars, no (kg)",
+          "ideal_max": "Ideālais svars, līdz (kg)",
+          "weigh_days": "Svērt ik pēc (dienām)",
+          "activity": "Dienas aktivitāte",
+          "activity_goal": "Aktivitātes mērķis",
+          "litter": "Kaķu tualetes apmeklējumi",
+          "treatment": "Apstrādes atgādinājums"
+        },
+        "data_description": {
+          "weigh_days": "Tukšs: bez svēršanas atgādinājuma.",
+          "activity": "Sensors, kas skaita dienas minūtes, no izsekotāja vai kaklasiksnas.",
+          "treatment": "Sensors ar nākamās pretparazītu apstrādes datumu, piemēram, no zāļu atgādinājuma."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Ideālais svars iet no mazākā uz lielāko."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Nokavēta aprūpe"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Svars"
+      },
+      "next_due": {
+        "name": "Nākamā aprūpe"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Suns",
+        "cat": "Kaķis",
+        "rabbit": "Trusis",
+        "bird": "Putns",
+        "horse": "Zirgs",
+        "other": "Cits"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Tēviņš",
+        "female": "Mātīte"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Svars",
+        "visit": "Vizīte pie veterinārārsta",
+        "vaccine": "Pote",
+        "parasites": "Pretparazītu apstrāde"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Rakstīt veselības kartē",
+      "description": "Pievieno svaru, vizīti, poti vai pretparazītu apstrādi dzīvnieka kartei.",
+      "fields": {
+        "pet": {
+          "name": "Dzīvnieks",
+          "description": "Dzīvnieks, pēc tā ierīces."
+        },
+        "kind": {
+          "name": "Veids",
+          "description": "Kas tiek rakstīts."
+        },
+        "date": {
+          "name": "Datums",
+          "description": "Tukšs: šodien."
+        },
+        "weight": {
+          "name": "Svars",
+          "description": "Kilogramos, svaram."
+        },
+        "name": {
+          "name": "Nosaukums",
+          "description": "Pote, līdzeklis vai vizītes iemesls."
+        },
+        "note": {
+          "name": "Piezīme",
+          "description": "Viss, ko vērts saglabāt."
+        },
+        "next": {
+          "name": "Nākamreiz",
+          "description": "Kad atkārtot. Tukšs: tāds pats intervāls kā iepriekš, citādi gads potei un 30 dienas apstrādei."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Dzīvnieks",
+          "description": "Dzīvnieks, pēc tā ierīces."
+        },
+        "id": {
+          "name": "Rinda",
+          "description": "Rindas identifikators, kā svara sensora atribūtos."
+        }
+      },
+      "name": "Noņemt no veselības kartes",
+      "description": "Noņem kļūdas dēļ ierakstītu rindu."
+    }
+  }
+}

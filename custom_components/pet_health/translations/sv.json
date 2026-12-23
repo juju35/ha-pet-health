@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Husdjur",
+        "description": "En post per djur. Allt utom namnet kan vara tomt och ändras senare.",
+        "data": {
+          "name": "Namn",
+          "species": "Art",
+          "breed": "Ras",
+          "birth": "Födelsedatum",
+          "sex": "Kön",
+          "ideal_min": "Idealvikt, från (kg)",
+          "ideal_max": "Idealvikt, till (kg)",
+          "weigh_days": "Väg var (dagar)",
+          "activity": "Dagens aktivitet",
+          "activity_goal": "Aktivitetsmål",
+          "litter": "Besök i kattlådan",
+          "treatment": "Påminnelse om behandling"
+        },
+        "data_description": {
+          "weigh_days": "Tomt: ingen påminnelse om vägning.",
+          "activity": "En sensor som räknar dagens minuter, från en spårare eller ett halsband.",
+          "treatment": "En sensor med datum för nästa parasitbehandling, till exempel från en medicinpåminnelse."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealvikten går från den lägre till den högre."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Husdjur",
+        "description": "En post per djur. Allt utom namnet kan vara tomt och ändras senare.",
+        "data": {
+          "name": "Namn",
+          "species": "Art",
+          "breed": "Ras",
+          "birth": "Födelsedatum",
+          "sex": "Kön",
+          "ideal_min": "Idealvikt, från (kg)",
+          "ideal_max": "Idealvikt, till (kg)",
+          "weigh_days": "Väg var (dagar)",
+          "activity": "Dagens aktivitet",
+          "activity_goal": "Aktivitetsmål",
+          "litter": "Besök i kattlådan",
+          "treatment": "Påminnelse om behandling"
+        },
+        "data_description": {
+          "weigh_days": "Tomt: ingen påminnelse om vägning.",
+          "activity": "En sensor som räknar dagens minuter, från en spårare eller ett halsband.",
+          "treatment": "En sensor med datum för nästa parasitbehandling, till exempel från en medicinpåminnelse."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealvikten går från den lägre till den högre."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Vård försenad"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Vikt"
+      },
+      "next_due": {
+        "name": "Nästa vård"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Hund",
+        "cat": "Katt",
+        "rabbit": "Kanin",
+        "bird": "Fågel",
+        "horse": "Häst",
+        "other": "Annat"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Hane",
+        "female": "Hona"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Vikt",
+        "visit": "Besök hos veterinären",
+        "vaccine": "Vaccin",
+        "parasites": "Parasitbehandling"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Skriv i hälsoboken",
+      "description": "Lägger till en vikt, ett besök, ett vaccin eller en parasitbehandling i ett djurs bok.",
+      "fields": {
+        "pet": {
+          "name": "Husdjur",
+          "description": "Djuret, via dess enhet."
+        },
+        "kind": {
+          "name": "Typ",
+          "description": "Vad som skrivs."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Tomt: i dag."
+        },
+        "weight": {
+          "name": "Vikt",
+          "description": "I kilogram, för en vikt."
+        },
+        "name": {
+          "name": "Namn",
+          "description": "Vaccinet, medlet eller skälet till besöket."
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "Allt som är värt att spara."
+        },
+        "next": {
+          "name": "Nästa gång",
+          "description": "När det ska göras igen. Tomt: samma intervall som förut, annars ett år för ett vaccin och 30 dagar för en behandling."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Husdjur",
+          "description": "Djuret, via dess enhet."
+        },
+        "id": {
+          "name": "Rad",
+          "description": "Radens id, som i viktsensorns attribut."
+        }
+      },
+      "name": "Ta bort från hälsoboken",
+      "description": "Tar bort en rad skriven av misstag."
+    }
+  }
+}

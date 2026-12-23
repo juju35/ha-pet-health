@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Háziállat",
+        "description": "Állatonként egy bejegyzés. A néven kívül minden üresen maradhat, és később módosítható.",
+        "data": {
+          "name": "Név",
+          "species": "Faj",
+          "breed": "Fajta",
+          "birth": "Születési dátum",
+          "sex": "Nem",
+          "ideal_min": "Ideális súly, ettől (kg)",
+          "ideal_max": "Ideális súly, eddig (kg)",
+          "weigh_days": "Mérés ennyi naponta",
+          "activity": "Napi aktivitás",
+          "activity_goal": "Aktivitási cél",
+          "litter": "Alomlátogatások",
+          "treatment": "Kezelési emlékeztető"
+        },
+        "data_description": {
+          "weigh_days": "Üres: nincs mérési emlékeztető.",
+          "activity": "Érzékelő, amely a nap perceit számolja, nyomkövetőből vagy nyakörvből.",
+          "treatment": "Érzékelő a következő élősködő elleni kezelés dátumával, például gyógyszer-emlékeztetőből."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Az ideális súly a kisebbtől a nagyobbig tart."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Háziállat",
+        "description": "Állatonként egy bejegyzés. A néven kívül minden üresen maradhat, és később módosítható.",
+        "data": {
+          "name": "Név",
+          "species": "Faj",
+          "breed": "Fajta",
+          "birth": "Születési dátum",
+          "sex": "Nem",
+          "ideal_min": "Ideális súly, ettől (kg)",
+          "ideal_max": "Ideális súly, eddig (kg)",
+          "weigh_days": "Mérés ennyi naponta",
+          "activity": "Napi aktivitás",
+          "activity_goal": "Aktivitási cél",
+          "litter": "Alomlátogatások",
+          "treatment": "Kezelési emlékeztető"
+        },
+        "data_description": {
+          "weigh_days": "Üres: nincs mérési emlékeztető.",
+          "activity": "Érzékelő, amely a nap perceit számolja, nyomkövetőből vagy nyakörvből.",
+          "treatment": "Érzékelő a következő élősködő elleni kezelés dátumával, például gyógyszer-emlékeztetőből."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Az ideális súly a kisebbtől a nagyobbig tart."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Elmaradt gondozás"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Súly"
+      },
+      "next_due": {
+        "name": "Következő gondozás"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Kutya",
+        "cat": "Macska",
+        "rabbit": "Nyúl",
+        "bird": "Madár",
+        "horse": "Ló",
+        "other": "Egyéb"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Hím",
+        "female": "Nőstény"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Súly",
+        "visit": "Állatorvosi látogatás",
+        "vaccine": "Oltás",
+        "parasites": "Élősködő elleni kezelés"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Írás az egészségügyi könyvbe",
+      "description": "Súlyt, látogatást, oltást vagy élősködő elleni kezelést ad egy állat könyvéhez.",
+      "fields": {
+        "pet": {
+          "name": "Háziállat",
+          "description": "Az állat, az eszköze alapján."
+        },
+        "kind": {
+          "name": "Típus",
+          "description": "Mi kerül be."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Üres: ma."
+        },
+        "weight": {
+          "name": "Súly",
+          "description": "Kilogrammban, méréshez."
+        },
+        "name": {
+          "name": "Név",
+          "description": "Az oltás, a szer vagy a látogatás oka."
+        },
+        "note": {
+          "name": "Megjegyzés",
+          "description": "Minden, amit érdemes megőrizni."
+        },
+        "next": {
+          "name": "Következő alkalom",
+          "description": "Mikor kell ismételni. Üres: ugyanaz az időköz, mint korábban, különben egy év oltásnál és 30 nap kezelésnél."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Háziállat",
+          "description": "Az állat, az eszköze alapján."
+        },
+        "id": {
+          "name": "Sor",
+          "description": "A sor azonosítója, mint a súlyérzékelő attribútumaiban."
+        }
+      },
+      "name": "Törlés az egészségügyi könyvből",
+      "description": "Töröl egy tévedésből beírt sort."
+    }
+  }
+}

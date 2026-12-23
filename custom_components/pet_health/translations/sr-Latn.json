@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ljubimac",
+        "description": "Jedan unos po ljubimcu. Sve osim imena može ostati prazno i menjati se kasnije.",
+        "data": {
+          "name": "Ime",
+          "species": "Vrsta",
+          "breed": "Rasa",
+          "birth": "Datum rođenja",
+          "sex": "Pol",
+          "ideal_min": "Idealna težina, od",
+          "ideal_max": "Idealna težina, do",
+          "weigh_days": "Meriti na svakih (dana)",
+          "activity": "Aktivnost dana",
+          "activity_goal": "Cilj aktivnosti",
+          "litter": "Posete pesku",
+          "treatment": "Podsetnik za tretman"
+        },
+        "data_description": {
+          "weigh_days": "Prazno: bez podsetnika za merenje.",
+          "activity": "Senzor koji broji minute dana, sa pratioca ili ogrlice.",
+          "treatment": "Senzor sa datumom sledećeg tretmana protiv parazita, na primer iz podsetnika za lekove."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealna težina ide od manje ka većoj."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ljubimac",
+        "description": "Jedan unos po ljubimcu. Sve osim imena može ostati prazno i menjati se kasnije.",
+        "data": {
+          "name": "Ime",
+          "species": "Vrsta",
+          "breed": "Rasa",
+          "birth": "Datum rođenja",
+          "sex": "Pol",
+          "ideal_min": "Idealna težina, od",
+          "ideal_max": "Idealna težina, do",
+          "weigh_days": "Meriti na svakih (dana)",
+          "activity": "Aktivnost dana",
+          "activity_goal": "Cilj aktivnosti",
+          "litter": "Posete pesku",
+          "treatment": "Podsetnik za tretman"
+        },
+        "data_description": {
+          "weigh_days": "Prazno: bez podsetnika za merenje.",
+          "activity": "Senzor koji broji minute dana, sa pratioca ili ogrlice.",
+          "treatment": "Senzor sa datumom sledećeg tretmana protiv parazita, na primer iz podsetnika za lekove."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Idealna težina ide od manje ka većoj."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Nega kasni"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Težina"
+      },
+      "next_due": {
+        "name": "Sledeća nega"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Pas",
+        "cat": "Mačka",
+        "rabbit": "Zec",
+        "bird": "Ptica",
+        "horse": "Konj",
+        "other": "Drugo"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Mužjak",
+        "female": "Ženka"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Težina",
+        "visit": "Poseta veterinaru",
+        "vaccine": "Vakcina",
+        "parasites": "Tretman protiv parazita"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Upiši u zdravstveni karton",
+      "description": "Dodaje težinu, posetu, vakcinu ili tretman protiv parazita u karton ljubimca.",
+      "fields": {
+        "pet": {
+          "name": "Ljubimac",
+          "description": "Ljubimac, preko svog uređaja."
+        },
+        "kind": {
+          "name": "Vrsta",
+          "description": "Šta se upisuje."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Prazno: danas."
+        },
+        "weight": {
+          "name": "Težina",
+          "description": "U kilogramima, za merenje."
+        },
+        "name": {
+          "name": "Naziv",
+          "description": "Vakcina, sredstvo ili razlog posete."
+        },
+        "note": {
+          "name": "Beleška",
+          "description": "Sve što vredi sačuvati."
+        },
+        "next": {
+          "name": "Sledeći put",
+          "description": "Kada ponoviti. Prazno: isti razmak kao pre, inače godinu dana za vakcinu i 30 dana za tretman."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Ljubimac",
+          "description": "Ljubimac, preko svog uređaja."
+        },
+        "id": {
+          "name": "Red",
+          "description": "Oznaka reda, kao u atributima senzora težine."
+        }
+      },
+      "name": "Ukloni iz zdravstvenog kartona",
+      "description": "Uklanja red upisan greškom."
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mascota",
+        "description": "Una entrada por mascota. Todo menos el nombre puede quedar vacío y cambiarse después.",
+        "data": {
+          "name": "Nombre",
+          "species": "Especie",
+          "breed": "Raza",
+          "birth": "Fecha de nacimiento",
+          "sex": "Sexo",
+          "ideal_min": "Peso ideal, desde (kg)",
+          "ideal_max": "Peso ideal, hasta (kg)",
+          "weigh_days": "Pesar cada (días)",
+          "activity": "Actividad del día",
+          "activity_goal": "Objetivo de actividad",
+          "litter": "Visitas al arenero",
+          "treatment": "Recordatorio del tratamiento"
+        },
+        "data_description": {
+          "weigh_days": "Vacío: sin recordatorio de pesaje.",
+          "activity": "Un sensor que cuenta los minutos del día, de un rastreador o un collar.",
+          "treatment": "Un sensor con la fecha del próximo antiparasitario, por ejemplo de un recordatorio de medicamentos."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "El peso ideal va del menor al mayor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mascota",
+        "description": "Una entrada por mascota. Todo menos el nombre puede quedar vacío y cambiarse después.",
+        "data": {
+          "name": "Nombre",
+          "species": "Especie",
+          "breed": "Raza",
+          "birth": "Fecha de nacimiento",
+          "sex": "Sexo",
+          "ideal_min": "Peso ideal, desde (kg)",
+          "ideal_max": "Peso ideal, hasta (kg)",
+          "weigh_days": "Pesar cada (días)",
+          "activity": "Actividad del día",
+          "activity_goal": "Objetivo de actividad",
+          "litter": "Visitas al arenero",
+          "treatment": "Recordatorio del tratamiento"
+        },
+        "data_description": {
+          "weigh_days": "Vacío: sin recordatorio de pesaje.",
+          "activity": "Un sensor que cuenta los minutos del día, de un rastreador o un collar.",
+          "treatment": "Un sensor con la fecha del próximo antiparasitario, por ejemplo de un recordatorio de medicamentos."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "El peso ideal va del menor al mayor."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Cuidado atrasado"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Peso"
+      },
+      "next_due": {
+        "name": "Próximo cuidado"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Perro",
+        "cat": "Gato",
+        "rabbit": "Conejo",
+        "bird": "Pájaro",
+        "horse": "Caballo",
+        "other": "Otro"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Macho",
+        "female": "Hembra"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Peso",
+        "visit": "Visita al veterinario",
+        "vaccine": "Vacuna",
+        "parasites": "Antiparasitario"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Escribir en la cartilla",
+      "description": "Añade un peso, una visita, una vacuna o un antiparasitario a la cartilla de una mascota.",
+      "fields": {
+        "pet": {
+          "name": "Mascota",
+          "description": "La mascota, por su dispositivo."
+        },
+        "kind": {
+          "name": "Tipo",
+          "description": "Lo que se escribe."
+        },
+        "date": {
+          "name": "Fecha",
+          "description": "Hoy si está vacía."
+        },
+        "weight": {
+          "name": "Peso",
+          "description": "En kilogramos, para un peso."
+        },
+        "name": {
+          "name": "Nombre",
+          "description": "La vacuna, el producto o el motivo de la visita."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Todo lo que merezca guardarse."
+        },
+        "next": {
+          "name": "Próxima vez",
+          "description": "Cuándo repetirlo. Vacío: el mismo intervalo que antes; si no, un año para una vacuna y 30 días para un tratamiento."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Mascota",
+          "description": "La mascota, por su dispositivo."
+        },
+        "id": {
+          "name": "Línea",
+          "description": "El identificador de la línea, como en los atributos del sensor de peso."
+        }
+      },
+      "name": "Quitar de la cartilla",
+      "description": "Quita una línea escrita por error."
+    }
+  }
+}

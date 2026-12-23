@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Animal",
+        "description": "Une entrée par animal. Tout sauf le nom peut rester vide et changer plus tard.",
+        "data": {
+          "name": "Nom",
+          "species": "Espèce",
+          "breed": "Race",
+          "birth": "Date de naissance",
+          "sex": "Sexe",
+          "ideal_min": "Poids idéal, de (kg)",
+          "ideal_max": "Poids idéal, à (kg)",
+          "weigh_days": "Peser tous les (jours)",
+          "activity": "Activité du jour",
+          "activity_goal": "Objectif d'activité",
+          "litter": "Passages à la litière",
+          "treatment": "Rappel du traitement"
+        },
+        "data_description": {
+          "weigh_days": "Vide : pas de rappel de pesée.",
+          "activity": "Un capteur qui compte les minutes du jour, d'un traceur ou d'un collier.",
+          "treatment": "Un capteur avec la date du prochain antiparasitaire, par exemple d'un pilulier."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Le poids idéal va du plus petit au plus grand."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Animal",
+        "description": "Une entrée par animal. Tout sauf le nom peut rester vide et changer plus tard.",
+        "data": {
+          "name": "Nom",
+          "species": "Espèce",
+          "breed": "Race",
+          "birth": "Date de naissance",
+          "sex": "Sexe",
+          "ideal_min": "Poids idéal, de (kg)",
+          "ideal_max": "Poids idéal, à (kg)",
+          "weigh_days": "Peser tous les (jours)",
+          "activity": "Activité du jour",
+          "activity_goal": "Objectif d'activité",
+          "litter": "Passages à la litière",
+          "treatment": "Rappel du traitement"
+        },
+        "data_description": {
+          "weigh_days": "Vide : pas de rappel de pesée.",
+          "activity": "Un capteur qui compte les minutes du jour, d'un traceur ou d'un collier.",
+          "treatment": "Un capteur avec la date du prochain antiparasitaire, par exemple d'un pilulier."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Le poids idéal va du plus petit au plus grand."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Soin en retard"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Poids"
+      },
+      "next_due": {
+        "name": "Prochain soin"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Chien",
+        "cat": "Chat",
+        "rabbit": "Lapin",
+        "bird": "Oiseau",
+        "horse": "Cheval",
+        "other": "Autre"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Mâle",
+        "female": "Femelle"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Pesée",
+        "visit": "Visite chez le vétérinaire",
+        "vaccine": "Vaccin",
+        "parasites": "Antiparasitaire"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Écrire dans le carnet de santé",
+      "description": "Ajoute une pesée, une visite, un vaccin ou un antiparasitaire au carnet d'un animal.",
+      "fields": {
+        "pet": {
+          "name": "Animal",
+          "description": "L'animal, par son appareil."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Ce qui est écrit."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Aujourd'hui si vide."
+        },
+        "weight": {
+          "name": "Poids",
+          "description": "En kilogrammes, pour une pesée."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Le vaccin, le produit ou le motif de la visite."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Tout ce qui mérite d'être gardé."
+        },
+        "next": {
+          "name": "Prochaine fois",
+          "description": "Quand recommencer. Vide : le même intervalle qu'avant, sinon un an pour un vaccin et 30 jours pour un traitement."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Animal",
+          "description": "L'animal, par son appareil."
+        },
+        "id": {
+          "name": "Ligne",
+          "description": "L'identifiant de la ligne, comme dans les attributs du capteur de poids."
+        }
+      },
+      "name": "Retirer du carnet de santé",
+      "description": "Retire une ligne écrite par erreur."
+    }
+  }
+}

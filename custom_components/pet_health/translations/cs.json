@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Domácí mazlíček",
+        "description": "Jeden záznam na zvíře. Vše kromě jména může zůstat prázdné a změnit se později.",
+        "data": {
+          "name": "Jméno",
+          "species": "Druh",
+          "breed": "Plemeno",
+          "birth": "Datum narození",
+          "sex": "Pohlaví",
+          "ideal_min": "Ideální hmotnost, od (kg)",
+          "ideal_max": "Ideální hmotnost, do (kg)",
+          "weigh_days": "Vážit každých (dní)",
+          "activity": "Aktivita dne",
+          "activity_goal": "Cíl aktivity",
+          "litter": "Návštěvy toalety",
+          "treatment": "Připomínka ošetření"
+        },
+        "data_description": {
+          "weigh_days": "Prázdné: bez připomínky vážení.",
+          "activity": "Senzor, který počítá minuty dne, ze sledovače nebo obojku.",
+          "treatment": "Senzor s datem dalšího ošetření proti parazitům, například z připomínky léků."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Ideální hmotnost jde od nižší k vyšší."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Domácí mazlíček",
+        "description": "Jeden záznam na zvíře. Vše kromě jména může zůstat prázdné a změnit se později.",
+        "data": {
+          "name": "Jméno",
+          "species": "Druh",
+          "breed": "Plemeno",
+          "birth": "Datum narození",
+          "sex": "Pohlaví",
+          "ideal_min": "Ideální hmotnost, od (kg)",
+          "ideal_max": "Ideální hmotnost, do (kg)",
+          "weigh_days": "Vážit každých (dní)",
+          "activity": "Aktivita dne",
+          "activity_goal": "Cíl aktivity",
+          "litter": "Návštěvy toalety",
+          "treatment": "Připomínka ošetření"
+        },
+        "data_description": {
+          "weigh_days": "Prázdné: bez připomínky vážení.",
+          "activity": "Senzor, který počítá minuty dne, ze sledovače nebo obojku.",
+          "treatment": "Senzor s datem dalšího ošetření proti parazitům, například z připomínky léků."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Ideální hmotnost jde od nižší k vyšší."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Zmeškaná péče"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Hmotnost"
+      },
+      "next_due": {
+        "name": "Další péče"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Pes",
+        "cat": "Kočka",
+        "rabbit": "Králík",
+        "bird": "Pták",
+        "horse": "Kůň",
+        "other": "Jiné"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Samec",
+        "female": "Samice"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Hmotnost",
+        "visit": "Návštěva veterináře",
+        "vaccine": "Očkování",
+        "parasites": "Ošetření proti parazitům"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "Zapsat do zdravotní karty",
+      "description": "Přidá hmotnost, návštěvu, očkování nebo ošetření proti parazitům do karty zvířete.",
+      "fields": {
+        "pet": {
+          "name": "Zvíře",
+          "description": "Zvíře, podle jeho zařízení."
+        },
+        "kind": {
+          "name": "Typ",
+          "description": "Co se zapisuje."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Prázdné: dnes."
+        },
+        "weight": {
+          "name": "Hmotnost",
+          "description": "V kilogramech, pro hmotnost."
+        },
+        "name": {
+          "name": "Název",
+          "description": "Očkování, přípravek nebo důvod návštěvy."
+        },
+        "note": {
+          "name": "Poznámka",
+          "description": "Vše, co stojí za uchování."
+        },
+        "next": {
+          "name": "Příště",
+          "description": "Kdy zopakovat. Prázdné: stejný odstup jako dříve, jinak rok pro očkování a 30 dní pro ošetření."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Zvíře",
+          "description": "Zvíře, podle jeho zařízení."
+        },
+        "id": {
+          "name": "Řádek",
+          "description": "Identifikátor řádku, jako v atributech senzoru hmotnosti."
+        }
+      },
+      "name": "Odebrat ze zdravotní karty",
+      "description": "Odebere řádek zapsaný omylem."
+    }
+  }
+}

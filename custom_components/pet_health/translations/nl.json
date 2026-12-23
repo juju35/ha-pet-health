@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Huisdier",
+        "description": "Eén item per dier. Alles behalve de naam mag leeg blijven en later veranderen.",
+        "data": {
+          "name": "Naam",
+          "species": "Soort",
+          "breed": "Ras",
+          "birth": "Geboortedatum",
+          "sex": "Geslacht",
+          "ideal_min": "Ideaal gewicht, van (kg)",
+          "ideal_max": "Ideaal gewicht, tot (kg)",
+          "weigh_days": "Wegen om de (dagen)",
+          "activity": "Activiteit van de dag",
+          "activity_goal": "Activiteitsdoel",
+          "litter": "Bezoeken aan de kattenbak",
+          "treatment": "Herinnering behandeling"
+        },
+        "data_description": {
+          "weigh_days": "Leeg: geen herinnering om te wegen.",
+          "activity": "Een sensor die de minuten van de dag telt, van een tracker of halsband.",
+          "treatment": "Een sensor met de datum van de volgende parasietenbehandeling, bijvoorbeeld van een medicijnherinnering."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Het ideale gewicht gaat van laag naar hoog."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Huisdier",
+        "description": "Eén item per dier. Alles behalve de naam mag leeg blijven en later veranderen.",
+        "data": {
+          "name": "Naam",
+          "species": "Soort",
+          "breed": "Ras",
+          "birth": "Geboortedatum",
+          "sex": "Geslacht",
+          "ideal_min": "Ideaal gewicht, van (kg)",
+          "ideal_max": "Ideaal gewicht, tot (kg)",
+          "weigh_days": "Wegen om de (dagen)",
+          "activity": "Activiteit van de dag",
+          "activity_goal": "Activiteitsdoel",
+          "litter": "Bezoeken aan de kattenbak",
+          "treatment": "Herinnering behandeling"
+        },
+        "data_description": {
+          "weigh_days": "Leeg: geen herinnering om te wegen.",
+          "activity": "Een sensor die de minuten van de dag telt, van een tracker of halsband.",
+          "treatment": "Een sensor met de datum van de volgende parasietenbehandeling, bijvoorbeeld van een medicijnherinnering."
+        }
+      }
+    },
+    "error": {
+      "ideal_range": "Het ideale gewicht gaat van laag naar hoog."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "overdue": {
+        "name": "Zorg te laat"
+      }
+    },
+    "sensor": {
+      "weight": {
+        "name": "Gewicht"
+      },
+      "next_due": {
+        "name": "Volgende zorg"
+      }
+    }
+  },
+  "selector": {
+    "species": {
+      "options": {
+        "dog": "Hond",
+        "cat": "Kat",
+        "rabbit": "Konijn",
+        "bird": "Vogel",
+        "horse": "Paard",
+        "other": "Anders"
+      }
+    },
+    "sex": {
+      "options": {
+        "male": "Mannelijk",
+        "female": "Vrouwelijk"
+      }
+    },
+    "kind": {
+      "options": {
+        "weight": "Gewicht",
+        "visit": "Bezoek aan de dierenarts",
+        "vaccine": "Vaccin",
+        "parasites": "Parasietenbehandeling"
+      }
+    }
+  },
+  "services": {
+    "log": {
+      "name": "In het gezondheidsboekje schrijven",
+      "description": "Voegt een gewicht, bezoek, vaccin of parasietenbehandeling toe aan het boekje van een dier.",
+      "fields": {
+        "pet": {
+          "name": "Huisdier",
+          "description": "Het dier, via zijn apparaat."
+        },
+        "kind": {
+          "name": "Soort",
+          "description": "Wat er geschreven wordt."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leeg: vandaag."
+        },
+        "weight": {
+          "name": "Gewicht",
+          "description": "In kilogram, voor een gewicht."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Het vaccin, het middel of de reden van het bezoek."
+        },
+        "note": {
+          "name": "Notitie",
+          "description": "Alles wat het bewaren waard is."
+        },
+        "next": {
+          "name": "Volgende keer",
+          "description": "Wanneer opnieuw. Leeg: dezelfde tussentijd als eerder, anders een jaar voor een vaccin en 30 dagen voor een behandeling."
+        }
+      }
+    },
+    "remove": {
+      "fields": {
+        "pet": {
+          "name": "Huisdier",
+          "description": "Het dier, via zijn apparaat."
+        },
+        "id": {
+          "name": "Regel",
+          "description": "De id van de regel, zoals in de attributen van de gewichtssensor."
+        }
+      },
+      "name": "Uit het gezondheidsboekje verwijderen",
+      "description": "Verwijdert een regel die per ongeluk is geschreven."
+    }
+  }
+}
