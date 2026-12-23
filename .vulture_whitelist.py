@@ -17,5 +17,5 @@ _.async_added_to_hass  # unused method (custom_components/pet_health/entity.py:2
 async_setup_entry  # unused function (custom_components/pet_health/sensor.py:18)
 _.native_value  # unused property (custom_components/pet_health/sensor.py:32)
 _.extra_state_attributes  # unused property (custom_components/pet_health/sensor.py:37)
-_.native_value  # unused property (custom_components/pet_health/sensor.py:48)
-_.extra_state_attributes  # unused property (custom_components/pet_health/sensor.py:53)
+_.native_value  # unused property (custom_components/pet_health/sensor.py:50)
+_.extra_state_attributes  # unused property (custom_components/pet_health/sensor.py:55)

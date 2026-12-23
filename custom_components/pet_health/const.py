@@ -34,5 +34,5 @@ KINDS: Final = (WEIGHT, VISIT, VACCINE, PARASITES)
 
 # Days until the next time when nothing says it; a visit has none.
 USUAL_DAYS: Final = {VACCINE: 365, PARASITES: 30}
-# Lines given to the card, the latest ones.
-MAX_RECORDS: Final = 300
+# Weights given to the card, the latest ones: more than one a day over the year of its curve.
+MAX_WEIGHTS: Final = 400

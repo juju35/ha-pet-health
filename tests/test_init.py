@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import Any
 
 import pytest
@@ -53,6 +54,20 @@ async def test_weights_in_any_order(hass: HomeAssistant, entry) -> None:
     records = hass.states.get("sensor.oslo_weight").attributes["records"]
     assert [(r["date"], r["value"]) for r in records] == [("2026-08-15", 29.4), ("2026-12-23", 30.6)]
     assert _dues(hass) == []
+
+
+async def test_many_weights_do_not_hide_a_vaccine(hass: HomeAssistant, entry) -> None:
+    pet = await _setup(hass, entry)
+    await _log(hass, pet, "vaccine", name="Rabies", date="2024-01-10", next="2027-01-10")
+    day = dt_util.now().date()
+    entry.runtime_data.records += [
+        {"id": f"w{i}", "kind": "weight", "date": (day - timedelta(days=i)).isoformat(), "value": 30.0}
+        for i in range(500)
+    ]
+    await _log(hass, pet, "weight", weight=31)
+    records = hass.states.get("sensor.oslo_weight").attributes["records"]
+    assert records[0]["name"] == "Rabies"
+    assert (len(records), records[-1]["value"]) == (401, 31)
 
 
 async def test_next_time(hass: HomeAssistant, entry) -> None:

@@ -10,7 +10,7 @@ from homeassistant.const import UnitOfMass
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import MAX_RECORDS, WEIGHT
+from .const import MAX_WEIGHTS, WEIGHT
 from .entity import PetEntity
 from .pet import PetConfigEntry
 
@@ -36,8 +36,10 @@ class WeightSensor(PetEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        records = sorted(self.pet.records, key=lambda record: record["date"])
-        return {"pet": self.pet.settings, "dues": self.pet.dues(), "records": records[-MAX_RECORDS:]}
+        # Many weights never push a vaccine out of the record.
+        others = [record for record in self.pet.records if record["kind"] != WEIGHT]
+        records = sorted([*others, *self.pet.of(WEIGHT)[-MAX_WEIGHTS:]], key=lambda record: record["date"])
+        return {"pet": self.pet.settings, "dues": self.pet.dues(), "records": records}
 
 
 class NextDueSensor(PetEntity, SensorEntity):
