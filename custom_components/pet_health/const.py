@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 DOMAIN: Final = "pet_health"
-VERSION: Final = "1.0.1"
+VERSION: Final = "1.0.2"
 
 # The Lovelace card served by the integration.
 CARD_URL: Final = f"/{DOMAIN}/pet-health-card.js"
