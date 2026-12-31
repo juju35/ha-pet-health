@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-pet-health/main/custom_components/pet_health/brand/icon.png" alt="Pet Health" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-pet-health">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Home Assistant integration that keeps the **health record of your pets**: vaccines, weight, parasite treatments, visits to the vet, and what comes next. With a **Lovelace card** to read it and to write in it.
 
 Everything stays in Home Assistant. It is a memo: it does not replace your vet, nor the official passport or booklet.
