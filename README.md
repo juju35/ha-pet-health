@@ -156,6 +156,7 @@ type: custom:pet-health-mini-card
 | `pets` | both | list | all | The pets to show, by their device |
 | `title` | both | string | `Pet Health`, translated | Title of the header |
 | `illustration_theme` | both | string | `auto` | `auto` (night with a dark theme), `day` or `night` |
+| `animations` | both | boolean | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 
 "Both": the mini card uses the option in its opened view, and its visual editor offers it too.
 
